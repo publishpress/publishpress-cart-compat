@@ -364,6 +364,7 @@ if (! function_exists('ppcart_register_option_storage_bridges')) {
         }
 
         add_filter('pre_option', 'ppcart_option_storage_bridge_pre_option', 5, 3);
+        add_filter('pre_update_option', 'ppcart_option_storage_bridge_pre_update_option', 5, 3);
 
         foreach ([ 'added_option', 'updated_option', 'deleted_option', 'switch_blog' ] as $hook) {
             add_action($hook, 'ppcartcomp_flush_option_storage_bridge_memo', 1, 0);
@@ -441,6 +442,46 @@ if (! function_exists('ppcart_option_storage_bridge_pre_option')) {
         ncs_cart_option_bridge_leave();
 
         $memo[ $option ] = $value;
+
+        return $value;
+    }
+}
+
+if (! function_exists('ppcart_option_storage_bridge_pre_update_option')) {
+    /**
+     * Create the canonical row from its leftover value before an update.
+     *
+     * Without a canonical row, update_option() sees the leftover value as the
+     * old value and updates a row that does not exist, so the save is lost.
+     *
+     * @param mixed  $value     New value.
+     * @param string $option    Option name.
+     * @param mixed  $old_value Old value.
+     * @return mixed
+     */
+    function ppcart_option_storage_bridge_pre_update_option($value, $option, $old_value)
+    {
+        if (ncs_cart_option_bridge_is_active()) {
+            return $value;
+        }
+
+        $legacy = ncs_cart_canonical_to_legacy_option_name($option);
+
+        if (null === $legacy || $legacy === $option) {
+            return $value;
+        }
+
+        if (! function_exists('ppcart_get_option_storage_row') || null !== ppcart_get_option_storage_row($option)) {
+            return $value;
+        }
+
+        if (null === ppcart_get_option_storage_row($legacy)) {
+            return $value;
+        }
+
+        ncs_cart_option_bridge_enter();
+        add_option($option, $old_value);
+        ncs_cart_option_bridge_leave();
 
         return $value;
     }

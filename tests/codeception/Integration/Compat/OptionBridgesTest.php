@@ -74,6 +74,20 @@ class OptionBridgesTest extends WPTestCase
     }
 
     /**
+     * @test-id IT-372
+     */
+    public function test_IT_372_update_saves_when_only_leftover_option_row_exists(): void
+    {
+        $this->seedLegacyOption(self::LEGACY_OPTION, 'leftover-admin@example.test');
+
+        $this->assertTrue(update_option(self::CANONICAL_OPTION, 'new-admin@example.test'));
+
+        $this->assertSame('new-admin@example.test', ppcart_read_option_from_db(self::CANONICAL_OPTION));
+        $this->assertSame('new-admin@example.test', get_option(self::CANONICAL_OPTION));
+        $this->assertTrue($this->optionRowExists(self::LEGACY_OPTION));
+    }
+
+    /**
      * @test-id IT-280
      */
     public function test_IT_280_leftover_only_option_row_reads_without_mutating(): void
