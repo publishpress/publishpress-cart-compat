@@ -451,8 +451,9 @@ if (! function_exists('ppcart_option_storage_bridge_pre_update_option')) {
     /**
      * Create the canonical row from its leftover value before an update.
      *
-     * Without a canonical row, update_option() sees the leftover value as the
-     * old value and updates a row that does not exist, so the save is lost.
+     * update_option() only calls add_option() when the old value is the default.
+     * The pre_option bridge returns the leftover value, so core runs an UPDATE
+     * on a missing row and the save is lost.
      *
      * @param mixed  $value     New value.
      * @param string $option    Option name.
