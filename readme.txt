@@ -4,7 +4,7 @@ Contributors: andergmartins, rizaardiyanto, ojopaul, stevejburge, publishpress
 Tags: ecommerce, studiocart, migration, compatibility, publishpress cart
 Requires at least: 6.7
 Tested up to: 7.0
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Requires PHP: 7.4
 Requires Plugins: publishpress-cart
 License: GPL-2.0-or-later
@@ -27,6 +27,13 @@ This plugin does not replace PublishPress Cart and is not a live StudioCart inte
 3. Activate the plugin through the Plugins screen.
 
 == Changelog ==
+
+= 1.1.3 =
+* Fixed: the "Shortcodes in your content" step now updates StudioCart upsell accept and decline links, so they keep working after you remove this plugin.
+* Added: if your site already finished that step and still has StudioCart upsell links, the step reopens and a notice asks you to run it again.
+* Fixed: with Compatibility Mode on, StudioCart upsell links work until you run that step.
+* Fixed: with Compatibility Mode on, scheduled tasks no longer stop with a fatal error when a cron hook passes no arguments.
+* Fixed: settings that only had a leftover StudioCart value now save. Before, a change such as turning off Cash on Delivery was lost.
 
 = 1.1.2 =
 * Fixed: the Elementor editor no longer stays on its loading screen when Compatibility Mode is on. The plugin repeated the same database query thousands of times on each page load.
